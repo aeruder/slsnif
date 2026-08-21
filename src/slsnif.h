@@ -24,7 +24,11 @@
 #include <fcntl.h>
 #include <errno.h>
 #include <signal.h>
-#include <wait.h>
+#ifdef __FreeBSD__
+#  include <sys/wait.h>
+#else
+#  include <wait.h>
+#endif
 #include <sys/stat.h>
 #include <sys/types.h>
 #ifdef HAVE_GETOPT_H
